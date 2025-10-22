@@ -1,0 +1,226 @@
+.loginContainer {
+    min-height: 100vh;
+    width: 100vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, rgb(var(--color-primary)) 0%, rgb(var(--color-secondary)) 100%);
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 1rem;
+}
+
+.loginBackground {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(255,255,255,0.1) 0%, transparent 70%);
+    animation: rotate 60s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.loginCard {
+    width: 100%;
+    max-width: 400px;
+    background: rgb(var(--color-background));
+    border-radius: 24px;
+    box-shadow: var(--shadow-lg);
+    padding: 2.5rem 2rem;
+    position: relative;
+    z-index: 1;
+    animation: slideUp 0.5s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.loginHeader {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.logo {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 1.5rem;
+    background: rgb(var(--color-primary));
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.75rem;
+    font-weight: 700;
+    position: relative;
+    overflow: hidden;
+}
+
+.logo::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,0.2),
+        transparent
+    );
+    animation: shine 2s infinite;
+}
+
+@keyframes shine {
+    100% { left: 100%; }
+}
+
+.loginHeader h1 {
+    color: rgb(var(--color-text-primary));
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.loginHeader p {
+    color: rgb(var(--color-text-secondary));
+    font-size: 0.95rem;
+}
+
+.loginForm {
+    margin-bottom: 2rem;
+}
+
+.formGroup {
+    margin-bottom: 1.5rem;
+}
+
+.formGroup label {
+    display: block;
+    color: rgb(var(--color-text-primary));
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.inputWrapper {
+    position: relative;
+}
+
+.input {
+    width: 100%;
+    height: 48px;
+    padding: 0 2.75rem;
+    border: 2px solid rgb(var(--color-border));
+    border-radius: 12px;
+    font-size: 0.95rem;
+    color: rgb(var(--color-text-primary));
+    background: rgb(var(--color-surface));
+    transition: all 0.2s ease;
+}
+
+.input:hover {
+    border-color: rgb(var(--color-primary) / 0.5);
+}
+
+.input:focus {
+    outline: none;
+    border-color: rgb(var(--color-primary));
+    background: rgb(var(--color-background));
+    box-shadow: 0 0 0 4px rgb(var(--color-primary) / 0.1);
+}
+
+.inputIcon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgb(var(--color-text-secondary));
+    pointer-events: none;
+    transition: color 0.2s ease;
+}
+
+.input:focus + .inputIcon {
+    color: rgb(var(--color-primary));
+}
+
+.passwordToggle {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem;
+    color: rgb(var(--color-text-secondary));
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.passwordToggle:hover {
+    color: rgb(var(--color-primary));
+}
+
+.submitButton {
+    width: 100%;
+    height: 48px;
+    margin-top: 1rem;
+    background: rgb(var(--color-primary));
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.submitButton:hover:not(:disabled) {
+    background: rgb(var(--color-primary) / 0.9);
+    transform: translateY(-1px);
+}
+
+.submitButton:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.errorMessage {
+    margin: 1rem 0;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    background: rgb(var(--color-danger) / 0.1);
+    color: rgb(var(--color-danger));
+    font-size: 0.9rem;
+    text-align: center;
+    animation: shake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes shake {
+    10%, 90% { transform: translateX(-1px); }
+    20%, 80% { transform: translateX(2px); }
+    30%, 50%, 70% { transform: translateX(-4px); }
+    40%, 60% { transform: translateX(4px); }
+}
+
+.loginFooter {
+    text-align: center;
+    color: rgb(var(--color-text-secondary));
+    font-size: 0.8rem;
+}

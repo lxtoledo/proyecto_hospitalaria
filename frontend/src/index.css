@@ -1,0 +1,51 @@
+@import "tailwindcss";
+@import "./styles/reset.css";
+
+:root {
+    /* Colores primarios */
+    --color-primary: 79, 70, 229;     /* #4f46e5 */
+    --color-secondary: 67, 56, 202;    /* #4338ca */
+    --color-danger: 220, 38, 38;       /* #dc2626 */
+    
+    /* Texto */
+    --color-text-primary: 31, 41, 55;      /* #1f2937 */
+    --color-text-secondary: 75, 85, 99;    /* #4b5563 */
+    
+    /* Fondos */
+    --color-background: 255, 255, 255;     /* #ffffff */
+    --color-surface: 249, 250, 251;        /* #f9fafb */
+    --color-border: 229, 231, 235;         /* #e5e7eb */
+    
+    /* Sombras */
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+    
+    /* Variables del tema oscuro */
+    --bg-dark: #07102a;
+    --bg-dark-2: #0f1724;
+    --card-bg: rgba(255,255,255,0.02);
+    --muted: #97a0b9;
+}
+
+/* Estilos base para todo el sitio */
+body {
+    font-family: system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Aplicar el fondo oscuro cuando NO estamos en la página de login */
+body:not(:has(.loginContainer)) {
+    background: linear-gradient(180deg, var(--bg-dark) 0%, var(--bg-dark-2) 100%);
+    color: #e6eef8;
+}
+
+/* Reset de estilos solo para componentes fuera del login */
+body:not(:has(.loginContainer)) .container,
+body:not(:has(.loginContainer)) .panel,
+body:not(:has(.loginContainer)) .card,
+body:not(:has(.loginContainer)) .bg-white {
+    background: transparent !important;
+    color: inherit;
+}

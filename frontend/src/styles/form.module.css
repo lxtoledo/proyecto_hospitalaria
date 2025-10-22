@@ -1,0 +1,273 @@
+/* Contenedor del formulario */
+.formContainer {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: rgb(var(--color-background));
+    border-radius: 1rem;
+    box-shadow: var(--shadow-lg);
+}
+
+/* Encabezado del formulario */
+.formHeader {
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.formTitle {
+    font-size: 1.875rem;
+    font-weight: 700;
+    color: rgb(var(--color-text-primary));
+    margin-bottom: 0.5rem;
+}
+
+.formSubtitle {
+    color: rgb(var(--color-text-secondary));
+    font-size: 1rem;
+}
+
+/* Grid para inputs */
+.formGrid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+}
+
+@media (max-width: 768px) {
+    .formGrid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Grupo de form */
+.formGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Labels */
+.label {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: rgb(var(--color-text-primary));
+}
+
+/* Inputs */
+.input {
+    height: 3rem;
+    padding: 0 1rem;
+    font-size: 1rem;
+    border: 2px solid rgb(var(--color-border));
+    border-radius: 0.5rem;
+    background: rgb(var(--color-surface));
+    color: rgb(var(--color-text-primary));
+    transition: all 0.2s ease;
+}
+
+.input:hover {
+    border-color: rgb(var(--color-primary) / 0.5);
+}
+
+.input:focus {
+    outline: none;
+    border-color: rgb(var(--color-primary));
+    background: rgb(var(--color-background));
+    box-shadow: 0 0 0 4px rgb(var(--color-primary) / 0.1);
+}
+
+/* Select */
+.select {
+    height: 3rem;
+    padding: 0 1rem;
+    padding-right: 2.5rem;
+    font-size: 1rem;
+    border: 2px solid rgb(var(--color-border));
+    border-radius: 0.5rem;
+    background: rgb(var(--color-surface));
+    color: rgb(var(--color-text-primary));
+    transition: all 0.2s ease;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='currentColor'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 1.5em;
+}
+
+.select:hover {
+    border-color: rgb(var(--color-primary) / 0.5);
+}
+
+.select:focus {
+    outline: none;
+    border-color: rgb(var(--color-primary));
+    background: rgb(var(--color-background));
+    box-shadow: 0 0 0 4px rgb(var(--color-primary) / 0.1);
+}
+
+/* Textarea */
+.textarea {
+    min-height: 6rem;
+    padding: 1rem;
+    font-size: 1rem;
+    border: 2px solid rgb(var(--color-border));
+    border-radius: 0.5rem;
+    background: rgb(var(--color-surface));
+    color: rgb(var(--color-text-primary));
+    transition: all 0.2s ease;
+    resize: vertical;
+}
+
+.textarea:hover {
+    border-color: rgb(var(--color-primary) / 0.5);
+}
+
+.textarea:focus {
+    outline: none;
+    border-color: rgb(var(--color-primary));
+    background: rgb(var(--color-background));
+    box-shadow: 0 0 0 4px rgb(var(--color-primary) / 0.1);
+}
+
+/* Botones */
+.buttonGroup {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+    justify-content: flex-end;
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.buttonPrimary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: rgb(var(--color-primary));
+    color: white;
+    border: none;
+}
+
+.buttonPrimary:hover {
+    background: rgb(var(--color-secondary));
+    transform: translateY(-1px);
+}
+
+.buttonSecondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: transparent;
+    color: rgb(var(--color-text-primary));
+    border: 2px solid rgb(var(--color-border));
+}
+
+.buttonSecondary:hover {
+    background: rgb(var(--color-surface));
+    border-color: rgb(var(--color-primary));
+    color: rgb(var(--color-primary));
+}
+
+/* Estado de error */
+.error {
+    color: rgb(var(--color-danger));
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+}
+
+.inputError {
+    composes: input;
+    border-color: rgb(var(--color-danger));
+}
+
+.inputError:focus {
+    box-shadow: 0 0 0 4px rgb(var(--color-danger) / 0.1);
+}
+
+/* Campos requeridos */
+.required::after {
+    content: '*';
+    color: rgb(var(--color-danger));
+    margin-left: 0.25rem;
+}
+
+/* Grupos de campos relacionados */
+.fieldset {
+    border: none;
+    padding: 0;
+    margin: 0 0 2rem 0;
+}
+
+.legend {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: rgb(var(--color-text-primary));
+    margin-bottom: 1rem;
+}
+
+/* Loader para submit */
+.loader {
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    border-top-color: transparent;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Contenedor de ayuda */
+.helpText {
+    color: rgb(var(--color-text-secondary));
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+    .formContainer {
+        padding: 1.5rem;
+        margin: 1rem;
+    }
+
+    .formTitle {
+        font-size: 1.5rem;
+    }
+
+    .buttonGroup {
+        flex-direction: column;
+    }
+
+    .button {
+        width: 100%;
+    }
+}

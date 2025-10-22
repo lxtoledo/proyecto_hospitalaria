@@ -1,0 +1,234 @@
+/* Estilos para las páginas de lista */
+.listContainer {
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.title {
+  font-size: 1.875rem;
+  font-weight: 700;
+  color: rgb(var(--color-text-primary));
+}
+
+.addButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background-color: rgb(var(--color-primary));
+  color: white;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.addButton:hover {
+  background-color: rgb(var(--color-secondary));
+  transform: translateY(-1px);
+}
+
+.addButton svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* Tabla */
+.tableContainer {
+  background: rgb(var(--color-background));
+  border-radius: 1rem;
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.tableHeader {
+  background: rgb(var(--color-surface));
+}
+
+.tableHeader th {
+  padding: 1rem;
+  font-weight: 600;
+  color: rgb(var(--color-text-primary));
+  text-align: left;
+  border-bottom: 2px solid rgb(var(--color-border));
+  white-space: nowrap;
+}
+
+.tableBody td {
+  padding: 1rem;
+  color: rgb(var(--color-text-secondary));
+  border-bottom: 1px solid rgb(var(--color-border));
+}
+
+.tableRow {
+  transition: background-color 0.2s ease;
+}
+
+.tableRow:hover {
+  background-color: rgb(var(--color-surface));
+}
+
+/* Estado */
+.status {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.statusPending {
+  background-color: rgba(234, 179, 8, 0.1);
+  color: rgb(161, 98, 7);
+}
+
+.statusCompleted {
+  background-color: rgba(34, 197, 94, 0.1);
+  color: rgb(21, 128, 61);
+}
+
+.statusCancelled {
+  background-color: rgba(239, 68, 68, 0.1);
+  color: rgb(185, 28, 28);
+}
+
+/* Acciones */
+.actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.actionButton {
+  padding: 0.5rem;
+  border-radius: 0.375rem;
+  color: rgb(var(--color-text-secondary));
+  transition: all 0.2s ease;
+}
+
+.actionButton:hover {
+  color: rgb(var(--color-primary));
+  background-color: rgb(var(--color-surface));
+}
+
+/* Búsqueda */
+.searchContainer {
+    margin-bottom: 1.5rem;
+}
+
+.searchWrapper {
+    max-width: 500px;
+    position: relative;
+}
+
+.searchInput {
+    width: 100%;
+    height: 3rem;
+    padding: 0 1rem 0 3rem;
+    border: 2px solid rgb(var(--color-border));
+    border-radius: 0.5rem;
+    background: rgb(var(--color-surface));
+    color: rgb(var(--color-text-primary));
+    font-size: 1rem;
+    transition: all 0.2s ease;
+}
+
+.searchInput:hover {
+    border-color: rgb(var(--color-primary) / 0.5);
+}
+
+.searchInput:focus {
+    outline: none;
+    border-color: rgb(var(--color-primary));
+    background: rgb(var(--color-background));
+    box-shadow: 0 0 0 4px rgb(var(--color-primary) / 0.1);
+}
+
+.searchIcon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgb(var(--color-text-secondary));
+    width: 1.25rem;
+    height: 1.25rem;
+    pointer-events: none;
+}
+
+/* Botón de eliminar */
+.deleteButton {
+    color: rgb(var(--color-danger));
+}
+
+.deleteButton:hover {
+    background-color: rgb(var(--color-danger) / 0.1);
+    color: rgb(var(--color-danger));
+}
+
+/* Estados de loading y error */
+.loading, .error, .empty {
+    padding: 2rem;
+    text-align: center;
+    color: rgb(var(--color-text-secondary));
+    font-size: 1rem;
+}
+
+.error {
+    color: rgb(var(--color-danger));
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .listContainer {
+        padding: 1rem;
+    }
+
+    .table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    .searchWrapper {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 640px) {
+    .header {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: flex-start;
+    }
+
+    .title {
+        font-size: 1.5rem;
+    }
+
+    .addButton {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .actions {
+        flex-wrap: wrap;
+    }
+
+    .actionButton {
+        flex: 1;
+        text-align: center;
+    }
+}
